@@ -39,6 +39,15 @@ endif
 ifneq (,$(findstring Linux,$(UNAME)))
 PORT_DIR=linux
 endif
+ifneq (,$(findstring MINGW,$(UNAME)))
+PORT_DIR=windows
+endif
+ifneq (,$(findstring MSYS,$(UNAME)))
+PORT_DIR=windows
+endif
+ifneq (,$(findstring mingw,$(CC)))
+PORT_DIR=windows
+endif
 endif
 ifndef PORT_DIR
 $(error PLEASE define PORT_DIR! (e.g. make PORT_DIR=simple)) 

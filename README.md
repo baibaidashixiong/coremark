@@ -22,6 +22,23 @@ For cross compile platforms please adjust `core_portme.mak`, `core_portme.h` (an
 % make PORT_DIR=<platform>
 ~~~
 
+### Windows
+
+The `windows` port uses the Win32 performance counter for timing and Win32
+threads for parallel runs. A MinGW cross-compiler can produce a 32-bit Windows
+executable from Linux:
+
+~~~
+% make PORT_DIR=windows CC=i686-w64-mingw32-gcc compile
+% file coremark.exe
+~~~
+
+The default compiler for `PORT_DIR=windows` is also
+`i686-w64-mingw32-gcc`. Copy `coremark.exe` to Windows to run it. In a native
+MinGW/MSYS shell, use `CC=gcc` and the normal `run` target. The Makefile selects
+the Windows port automatically for MinGW compiler names and MSYS or MinGW host
+environments.
+
 ## Make Targets
 * `run` - Default target, creates `run1.log` and `run2.log`.
 * `run1.log` - Run the benchmark with performance parameters, and output to `run1.log`
